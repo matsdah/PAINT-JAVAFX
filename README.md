@@ -1,44 +1,44 @@
 # Paint JavaFX
 
-A drawing app for geometric figures, written in Java. It keeps the figure logic completely separate from JavaFX, so the model never touches the UI toolkit.
+Una aplicación para dibujar figuras geométricas, escrita en Java. La lógica de las figuras está separada por completo de JavaFX: el modelo no conoce la interfaz gráfica.
 
-![Paint JavaFX with four figures, one lightened and one darkened](docs/screenshot.png)
+![Paint JavaFX con cuatro figuras, una aclarada y otra oscurecida](docs/screenshot.png)
 
-Object-Oriented Programming project at [ITBA](https://www.itba.edu.ar/). The interface is in Spanish.
+Trabajo práctico de Programación Orientada a Objetos, [ITBA](https://www.itba.edu.ar/).
 
-## Features
+## Funciones
 
-- **Draw** rectangles, squares, circles and ellipses.
-- **Edit** by selecting, moving, deleting, and changing fill color and border style.
-- **Copy formatting** from one figure to another.
-- **Apply effects:** lighten, darken, and horizontal or vertical mirror.
-- **Transform:** split a figure by width or height, duplicate it, or shift it.
+- **Dibujar** rectángulos, cuadrados, círculos y elipses.
+- **Editar:** seleccionar, mover, borrar y cambiar el color de relleno o el tipo de borde.
+- **Copiar el formato** de una figura a otra.
+- **Aplicar efectos:** aclarar, oscurecer y espejar en horizontal o vertical.
+- **Transformar:** dividir una figura a lo ancho o a lo alto, multiplicarla o trasladarla.
 
-## Run it
+## Ejecutar
 
-You need **JDK 25** and the [JavaFX SDK](https://gluonhq.com/products/javafx/). The code runs statements before `super(...)`, which older JDKs reject or offer only as a preview feature.
+Necesitás **JDK 25** y el [SDK de JavaFX](https://gluonhq.com/products/javafx/). El código ejecuta sentencias antes de `super(...)`, algo que las versiones anteriores de Java rechazan u ofrecen solo como vista previa.
 
-Set `JAVAFX` to the SDK's `lib` folder, then:
+Definí `JAVAFX` con la ruta a la carpeta `lib` del SDK y después:
 
 ```bash
 javac --module-path "$JAVAFX" --add-modules javafx.controls -encoding UTF-8 -d build $(find src -name "*.java")
 java --module-path "$JAVAFX" --add-modules javafx.controls -cp build src.frontend.AppLauncher
 ```
 
-## Architecture
+## Arquitectura
 
-| Package | Role |
+| Paquete | Responsabilidad |
 | --- | --- |
-| `backend` | Canvas state and the interfaces figures rely on, such as `Drawable` and `Movable` |
-| `backend/model` | Figures, borders, colors and effects |
-| `frontend` | JavaFX window, tools and mouse handling |
+| `backend` | Estado del lienzo e interfaces que usan las figuras, como `Drawable` y `Movable` |
+| `backend/model` | Figuras, bordes, colores y efectos |
+| `frontend` | Ventana de JavaFX, herramientas y manejo del mouse |
 
-Figures draw through the `DrawingContext` interface. `JavaFXDrawingContext` is the only class that translates those calls to JavaFX.
+Las figuras se dibujan a través de la interfaz `DrawingContext`. `JavaFXDrawingContext` es la única clase que traduce esas llamadas a JavaFX.
 
-## Authors
+## Autores
 
-Mateo Andrioli, Santino Giambelluca, Franco Pedretti and Ignacio Andreotti.
+Mateo Andrioli, Santino Giambelluca, Franco Pedretti e Ignacio Andreotti.
 
-## License
+## Licencia
 
 [MIT](LICENSE.md)
