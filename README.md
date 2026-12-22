@@ -1,65 +1,44 @@
-# PAINT-JAVAFX
+# Paint JavaFX
 
-Authors: 
-Mateo Andrioli, Santino Giambelluca, Franco Pedretti, Ignacio Andreotti
+A drawing app for geometric figures, written in Java. It keeps the figure logic completely separate from JavaFX, so the model never touches the UI toolkit.
 
-Language: Java
+![Paint JavaFX with four figures, one lightened and one darkened](docs/screenshot.png)
 
-Frameworks: JavaFX
+Object-Oriented Programming project at [ITBA](https://www.itba.edu.ar/). The interface is in Spanish.
 
--------------------------------------------
-DESCRIPTION
--------------------------------------------
+## Features
 
-This is a JavaFX-based drawing application
+- **Draw** rectangles, squares, circles and ellipses.
+- **Edit** by selecting, moving, deleting, and changing fill color and border style.
+- **Copy formatting** from one figure to another.
+- **Apply effects:** lighten, darken, and horizontal or vertical mirror.
+- **Transform:** split a figure by width or height, duplicate it, or shift it.
 
-The backend handles figures (e.g., rectangles, squares) as abstract, logic-only entities with operations like:
-- Move
-- Resize
-- Color
-- Divide (width, height)
-- Mirror
-- Apply visual effects
+## Run it
 
-The frontend renders those figures using JavaFX and provides an interactive menu bar, mouse handling, and a canvas pane.
+You need **JDK 25** and the [JavaFX SDK](https://gluonhq.com/products/javafx/). The code runs statements before `super(...)`, which older JDKs reject or offer only as a preview feature.
 
--------------------------------------------
-FEATURES
--------------------------------------------
+Set `JAVAFX` to the SDK's `lib` folder, then:
 
-✔ Draw and manipulate figures with the mouse  
-✔ Apply effects: lighten, darken, mirror(horizontal/vertical)  
-✔ Divide figures into parts (width-wise, height-wise)   
-✔ Menu system  
-✔ Clean MVC-like separation (backend logic vs frontend rendering)
+```bash
+javac --module-path "$JAVAFX" --add-modules javafx.controls -encoding UTF-8 -d build $(find src -name "*.java")
+java --module-path "$JAVAFX" --add-modules javafx.controls -cp build src.frontend.AppLauncher
+```
 
--------------------------------------------
-HOW TO RUN
--------------------------------------------
+## Architecture
 
-1. Compile the project using any Java IDE or command line
+| Package | Role |
+| --- | --- |
+| `backend` | Canvas state and the interfaces figures rely on, such as `Drawable` and `Movable` |
+| `backend/model` | Figures, borders, colors and effects |
+| `frontend` | JavaFX window, tools and mouse handling |
 
+Figures draw through the `DrawingContext` interface. `JavaFXDrawingContext` is the only class that translates those calls to JavaFX.
 
-2. Run the main class: AppLauncher
+## Authors
 
-*Ensure JavaFX SDK is correctly set up in your environment.*
+Mateo Andrioli, Santino Giambelluca, Franco Pedretti and Ignacio Andreotti.
 
-Refer to this link for JavaFX installation: https://gluonhq.com/products/javafx/
+## License
 
--------------------------------------------
-USAGE
--------------------------------------------
-
-🖱 Left Click & Drag: Draw figure   
-🖱 Drag Selected: Move  
-🧩 Use Menu Bar to:
-- Exit the app
-- Show About info
-
--------------------------------------------
-NOTES
--------------------------------------------
-
-- Avoid directly mutating JavaFX `Node` from model layer
-- Backend logic is UI-agnostic: all drawing is done in `CanvasFigure`
-- Designed for academic use — not yet optimized for large-scale figures or persistent storage
+[MIT](LICENSE.md)
